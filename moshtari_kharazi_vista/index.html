@@ -432,7 +432,7 @@
             filter: drop-shadow(0 2px 3px rgba(245, 158, 11, 0.4));
         }
 
-        /* ===== Floating credit button ===== */
+        /* ===== Floating credit button (enhanced) ===== */
         .credit-float {
             position: fixed;
             bottom: 14px;
@@ -450,27 +450,42 @@
             font-size: 0.7rem;
             font-weight: 800;
             color: #ffffff;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(37, 99, 235, 0.94) 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #2563eb 50%, #6a3fb5 100%);
+            background-size: 200% 200%;
+            animation: floatGradient 6s ease infinite;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             box-shadow:
                 0 12px 28px -10px rgba(15, 23, 42, 0.75),
-                0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+                0 0 20px rgba(37, 99, 235, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
             transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes floatGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         .credit-float i {
             font-size: 0.78rem;
             color: #fbbf24;
-            filter: drop-shadow(0 1px 3px rgba(251, 191, 36, 0.6));
+            filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+            animation: iconSpark 3s ease-in-out infinite;
+        }
+
+        @keyframes iconSpark {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
         }
 
         .credit-float:hover {
-            transform: translateX(-50%) translateY(-3px) scale(1.04);
+            transform: translateX(-50%) translateY(-4px) scale(1.06);
             box-shadow:
-                0 18px 35px -10px rgba(37, 99, 235, 0.8),
-                0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+                0 18px 38px -10px rgba(37, 99, 235, 0.9),
+                0 0 28px rgba(37, 99, 235, 0.55),
+                0 0 0 1px rgba(255, 255, 255, 0.25) inset;
         }
 
         .credit-float:active { transform: translateX(-50%) translateY(-1px) scale(0.99); }
@@ -506,8 +521,8 @@
 
             .section-heading { font-size: 1rem; margin: 28px 0 14px; }
 
-            .credit-float { font-size: 0.64rem; padding: 7px 12px; gap: 6px; bottom: 11px; }
-            .credit-float i { font-size: 0.7rem; }
+            .credit-float { font-size: 0.62rem; padding: 7px 11px; gap: 5px; bottom: 11px; }
+            .credit-float i { font-size: 0.66rem; }
         }
     </style>
 </head>
@@ -574,11 +589,11 @@
         </div>
     </div>
 
-    <!-- ===== دکمه شناور طراحی و ساخت صفحه ===== -->
+    <!-- ===== دکمه شناور طراحی و ساخت کارت ویزیت مجازی ===== -->
     <a href="https://fadakph-cloud.github.io/fadak/fadak-card/"
        class="credit-float" target="_blank" rel="noopener">
-        <i class="fas fa-code"></i>
-        <span>طراحی و ساخت صفحه چاپ و تبلیغات فدک</span>
+        <i class="fas fa-id-card"></i>
+        <span>طراحی و ساخت کارت ویزیت مجازی: چاپ و تبلیغات فدک</span>
     </a>
 
 </body>

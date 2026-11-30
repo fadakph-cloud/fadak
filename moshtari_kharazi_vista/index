@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>خرازی | ارتباط سریع</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="خرازی">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #f1f5f9;
+            --border: #e2e8f0;
+            --whatsapp: #25d366;
+            --instagram: #e1306c;
+            --card-bg: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background:
+                radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 100% 0%, rgba(106, 63, 181, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.06) 0%, transparent 40%),
+                linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
+            background-attachment: fixed;
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px 16px 90px;
+            line-height: 1.6;
+        }
+
+        .zil-card {
+            position: relative;
+            max-width: 520px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 40px;
+            box-shadow:
+                0 40px 80px -20px rgba(15, 23, 42, 0.22),
+                0 20px 40px -12px rgba(15, 23, 42, 0.12),
+                0 0 0 1px rgba(255, 255, 255, 0.9) inset,
+                0 2px 0 0 rgba(255, 255, 255, 0.6) inset;
+            padding: 48px 26px 30px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .zil-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary) 0%, #6a3fb5 25%, var(--accent) 50%, var(--instagram) 75%, var(--primary) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .zil-card::after {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 260px; height: 260px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* ===== Avatar ===== */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 22px;
+            background: linear-gradient(145deg, #ffffff 0%, #f0f5ff 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 54px;
+            color: var(--primary);
+            position: relative;
+            box-shadow:
+                0 20px 35px -10px rgba(37, 99, 235, 0.4),
+                0 0 0 5px #ffffff,
+                0 0 0 7px rgba(37, 99, 235, 0.15);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            border: 2px dashed rgba(37, 99, 235, 0.25);
+            animation: spinSlow 20s linear infinite;
+        }
+
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+        .avatar:hover { transform: scale(1.06) rotate(-4deg); }
+
+        .avatar i {
+            filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.3));
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--dark) 0%, #334155 55%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .desc {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin: 6px 0 30px;
+            padding: 0 8px;
+            position: relative;
+        }
+
+        .desc::after {
+            content: '';
+            display: block;
+            width: 56px;
+            height: 4px;
+            margin: 16px auto 0;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        /* ===== Section Heading ===== */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.06rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin: 34px 0 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-heading i {
+            font-size: 1.15rem;
+            color: var(--primary);
+            filter: drop-shadow(0 2px 3px rgba(37, 99, 235, 0.3));
+        }
+
+        .section-heading::before,
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border) 40%, var(--border) 60%, transparent);
+        }
+
+        /* ===== Links ===== */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0 8px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            text-align: right;
+            gap: 14px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn i:first-child {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            color: #fff;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.15);
+        }
+
+        .link-btn span {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .link-btn i:last-child {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        .link-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 25px -12px rgba(37, 99, 235, 0.4);
+        }
+
+        .link-btn:hover i:last-child {
+            color: var(--primary);
+            transform: translateX(-4px);
+        }
+
+        .link-btn:active { transform: translateY(-1px) scale(0.99); }
+
+        .link-btn.call i:first-child { background: linear-gradient(135deg, #22c55e, #15803d); }
+        .link-btn.whatsapp i:first-child { background: linear-gradient(135deg, #2ad46b, #1da851); }
+        .link-btn.instagram i:first-child { background: linear-gradient(135deg, #f9ce34 0%, #ee2a7b 50%, #6228d7 100%); }
+
+        .link-btn:hover i:first-child { transform: scale(1.12) rotate(-5deg); }
+
+        /* ===== Highlighted WhatsApp message ===== */
+        .link-btn.highlight {
+            border: 2.5px solid var(--whatsapp);
+            background: linear-gradient(135deg, #f2fdf6 0%, #dcfce7 100%);
+            position: relative;
+            box-shadow:
+                0 12px 28px -10px rgba(37, 211, 102, 0.55),
+                0 0 0 3px rgba(37, 211, 102, 0.08);
+            padding: 17px 20px;
+            transform: scale(1.015);
+        }
+
+        .link-btn.highlight::before {
+            content: 'پاسخگویی سریع';
+            position: absolute;
+            top: -11px;
+            left: 16px;
+            background: linear-gradient(135deg, #25d366, #128c4a);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.5);
+            z-index: 2;
+            animation: badgePulse 2s ease-in-out infinite;
+            letter-spacing: 0.2px;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .link-btn.highlight i:first-child {
+            background: linear-gradient(135deg, #2ad46b, #128c4a);
+            box-shadow: 0 6px 16px -4px rgba(37, 211, 102, 0.7);
+            animation: iconGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes iconGlow {
+            0%, 100% { box-shadow: 0 6px 16px -4px rgba(37, 211, 102, 0.7); }
+            50% { box-shadow: 0 6px 22px -2px rgba(37, 211, 102, 0.95); }
+        }
+
+        .link-btn.highlight span {
+            font-weight: 900;
+            font-size: 1.02rem;
+            color: #14532d;
+        }
+
+        .link-btn.highlight i:last-child { color: #16a34a; font-size: 0.95rem; }
+
+        .link-btn.highlight:hover {
+            border-color: #16a34a;
+            box-shadow:
+                0 18px 35px -10px rgba(37, 211, 102, 0.7),
+                0 0 0 4px rgba(37, 211, 102, 0.12);
+            transform: translateY(-3px) scale(1.025);
+        }
+
+        .link-btn.highlight:hover i:last-child {
+            color: #128c4a;
+            transform: translateX(-5px);
+        }
+
+        /* ===== Address ===== */
+        .address-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .address-main {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 18px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            text-align: right;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+
+        .address-main i {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #f87171, #b91c1c);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 12px -4px rgba(239, 68, 68, 0.5);
+        }
+
+        .address-main .address-text {
+            flex: 1;
+            font-size: 0.93rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        .map-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .map-btn {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 15px 12px;
+            border-radius: 16px;
+            text-decoration: none;
+            border: 1.5px solid var(--border);
+            background: #ffffff;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--dark);
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .map-btn i {
+            font-size: 1.25rem;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .map-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-btn:hover i { transform: scale(1.15); }
+
+        .map-btn.googlemaps { color: #1a73e8; border-color: #c7dbf8; }
+        .map-btn.googlemaps:hover { background: #eaf1fd; border-color: #1a73e8; }
+
+        /* ===== Footer ===== */
+        .footer-note {
+            margin-top: 34px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-top: 1px solid var(--border);
+            padding-top: 22px;
+        }
+
+        .footer-note i {
+            font-size: 0.9rem;
+            color: var(--accent);
+            filter: drop-shadow(0 2px 3px rgba(245, 158, 11, 0.4));
+        }
+
+        /* ===== Floating credit button ===== */
+        .credit-float {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            white-space: nowrap;
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(37, 99, 235, 0.94) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 12px 28px -10px rgba(15, 23, 42, 0.75),
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .credit-float i {
+            font-size: 0.78rem;
+            color: #fbbf24;
+            filter: drop-shadow(0 1px 3px rgba(251, 191, 36, 0.6));
+        }
+
+        .credit-float:hover {
+            transform: translateX(-50%) translateY(-3px) scale(1.04);
+            box-shadow:
+                0 18px 35px -10px rgba(37, 99, 235, 0.8),
+                0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+        }
+
+        .credit-float:active { transform: translateX(-50%) translateY(-1px) scale(0.99); }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 420px) {
+            body { padding: 16px 12px 88px; }
+
+            .zil-card { padding: 36px 14px 24px; border-radius: 30px; }
+
+            h1 { font-size: 1.55rem; }
+            .desc { font-size: 0.9rem; }
+
+            .link-btn {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+                gap: 11px;
+                border-radius: 15px;
+            }
+
+            .link-btn i:first-child { width: 32px; height: 32px; font-size: 1rem; border-radius: 10px; }
+
+            .link-btn.highlight { padding: 15px 16px; }
+            .link-btn.highlight span { font-size: 0.95rem; }
+
+            .avatar { width: 95px; height: 95px; font-size: 42px; }
+
+            .map-btn { font-size: 0.84rem; padding: 13px 8px; border-radius: 14px; }
+            .map-btn i { font-size: 1.15rem; }
+
+            .address-main { padding: 15px 14px; }
+            .address-main .address-text { font-size: 0.86rem; }
+
+            .section-heading { font-size: 1rem; margin: 28px 0 14px; }
+
+            .credit-float { font-size: 0.64rem; padding: 7px 12px; gap: 6px; bottom: 11px; }
+            .credit-float i { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="zil-card">
+        <div class="avatar">
+            <i class="fas fa-user"></i>
+        </div>
+
+        <h1>خرازی</h1>
+
+        <div class="desc">
+            راه‌های ارتباطی
+        </div>
+
+        <!-- ===== دکمه‌های اصلی ===== -->
+        <div class="links">
+            <a href="tel:+989380629799" class="link-btn call">
+                <i class="fas fa-phone-alt"></i>
+                <span>تماس با خرازی ۰۹۳۸۰۶۲۹۷۹۹</span>
+                <i class="fas fa-chevron-left"></i>
+            </a>
+
+            <a href="https://wa.me/989195160759" class="link-btn whatsapp highlight" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i>
+                <span>پیام مستقیم واتساپ ۰۹۱۹۵۱۶۰۷۵۹</span>
+                <i class="fas fa-chevron-left"></i>
+            </a>
+
+            <a href="https://instagram.com/kharazi_vista" class="link-btn instagram" target="_blank" rel="noopener">
+                <i class="fab fa-instagram"></i>
+                <span>اینستاگرام kharazi_vista</span>
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </div>
+
+        <!-- ===== آدرس و مسیریابی ===== -->
+        <div class="section-heading">
+            <i class="fas fa-map-marked-alt"></i>
+            آدرس و مسیریابی
+        </div>
+
+        <div class="address-group">
+            <div class="address-main">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="address-text">
+                    فاز ۲، بلوار جمهوری، پاساژ فدک، پلاک ۱۰
+                </div>
+            </div>
+
+            <div class="map-buttons">
+                <a href="https://maps.app.goo.gl/CW81vKDQC9eMKngi6"
+                   class="map-btn googlemaps" target="_blank" rel="noopener">
+                    <i class="fas fa-location-arrow"></i>
+                    مسیریابی در گوگل مپ
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-shield-alt"></i>
+            <span>خرازی — ارتباط سریع</span>
+        </div>
+    </div>
+
+    <!-- ===== دکمه شناور طراحی و ساخت صفحه ===== -->
+    <a href="https://fadakph-cloud.github.io/fadak/fadak-card/"
+       class="credit-float" target="_blank" rel="noopener">
+        <i class="fas fa-code"></i>
+        <span>طراحی و ساخت صفحه چاپ و تبلیغات فدک</span>
+    </a>
+
+</body>
+</html>

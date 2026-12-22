@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="چاپار؛ برنامه فارسی برای ارسال، دریافت و مدیریت پیامک‌ها با چهار پوسته اختصاصی، محیطی زیبا و امکانات کاربردی.">
+  <meta property="og:title" content="چاپار | پیامک‌ها، با سلیقه تو">
+  <meta property="og:description" content="یک تجربه تازه برای مدیریت پیامک‌ها؛ ساده، فارسی و قابل شخصی‌سازی.">
+  <meta property="og:type" content="website">
+  <title>چاپار | پیامک‌ها، با سلیقه تو</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/shabnam-font@5.0.0/dist/font-face.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#17254a;--muted:#66718f;--blue:#2459c5;--blue2:#397ce8;
+      --teal:#10a99f;--purple:#8860df;--line:#e4e9f4;--paper:#fff;
+      --bg:#f4f7fd;--shadow:0 22px 65px rgba(37,61,112,.11);
+      --radius:26px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{
+      margin:0;color:var(--ink);font-family:'Shabnam',Tahoma,sans-serif;line-height:1.9;
+      background:
+        radial-gradient(circle at 8% 6%,rgba(191,167,255,.25),transparent 25rem),
+        radial-gradient(circle at 95% 18%,rgba(126,220,232,.28),transparent 27rem),
+        linear-gradient(180deg,#f9faff 0%,#f2f6fd 52%,#f8faff 100%);
+      overflow-x:hidden
+    }
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .container{width:min(1160px,92%);margin-inline:auto}
+    .top-glow{position:absolute;inset:0 0 auto;height:690px;pointer-events:none;overflow:hidden;z-index:-1}
+    .top-glow:before,.top-glow:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+    .top-glow:before{width:420px;height:420px;right:-170px;top:-210px;background:linear-gradient(135deg,#d9ceff99,#a9dff366)}
+    .top-glow:after{width:320px;height:320px;left:-140px;top:270px;background:linear-gradient(135deg,#b9eff066,#d7c6ff66)}
+    .nav-wrap{position:sticky;top:0;z-index:20;padding:12px 0}
+    .nav{
+      min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+      padding:10px 17px;border:1px solid #ffffffd9;border-radius:22px;
+      background:rgba(255,255,255,.78);backdrop-filter:blur(18px);
+      box-shadow:0 8px 35px rgba(43,69,125,.07)
+    }
+    .brand{display:flex;align-items:center;gap:11px;font-size:1.45rem;font-weight:900;letter-spacing:-.6px}
+    .brand-mark{
+      width:45px;height:45px;border-radius:15px;display:grid;place-items:center;color:white;
+      background:linear-gradient(145deg,#8d62e8 0%,#397be8 58%,#13b6ad 100%);
+      box-shadow:0 9px 22px #547bd64a
+    }
+    .brand-mark svg{width:25px;height:25px}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#586584;font-size:.92rem;font-weight:700}
+    .nav-links a{transition:.2s}
+    .nav-links a:hover{color:var(--blue)}
+    .nav-action{padding:9px 17px;border-radius:13px;color:white!important;background:linear-gradient(110deg,var(--blue),#4389e9);box-shadow:0 7px 18px #3e78d933}
+    .hero{
+      display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;
+      padding:54px 0 68px;min-height:640px
+    }
+    .hero-copy{max-width:620px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid #dcd7fa;
+      border-radius:999px;background:#fff9;color:#6b55b6;font-size:.88rem;font-weight:700;
+      box-shadow:0 5px 18px #7f6bd00d
+    }
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:#12b8a9;box-shadow:0 0 0 5px #12b8a91c}
+    h1{font-size:clamp(2.7rem,5.3vw,4.75rem);line-height:1.27;letter-spacing:-1.8px;margin:22px 0 16px;font-weight:900}
+    .headline-gradient{
+      background:linear-gradient(95deg,#7654d2 0%,#286bce 52%,#0ca99e 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .hero-copy>p{font-size:1.08rem;color:var(--muted);max-width:590px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin:27px 0 16px}
+    .btn{
+      min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      padding:11px 19px;border-radius:15px;font-weight:800;border:1px solid transparent;
+      transition:transform .2s,box-shadow .2s,filter .2s
+    }
+    .btn:hover{transform:translateY(-3px);filter:saturate(1.12)}
+    .btn svg{width:19px;height:19px;flex:none}
+    .btn-download{color:white;background:linear-gradient(110deg,#7252d6,#3679df 62%,#12a99f);box-shadow:0 12px 26px #5478d53a}
+    .btn-telegram{color:#1767a8;background:#e8f4ff;border-color:#d6eafa}
+    .btn-eitaa{color:#a34c27;background:#fff0e8;border-color:#f5ded1}
+    .hero-note{font-size:.82rem;color:#8791aa}
+    .hero-note strong{color:#5d6c8c}
+    .hero-visual{position:relative;display:grid;place-items:center;min-height:570px}
+    .visual-disc{
+      position:absolute;width:min(470px,96%);aspect-ratio:1;border-radius:50%;
+      background:radial-gradient(circle at 50% 40%,#ffffff 0%,#e7eaff 42%,#d9f3f4 70%,#d6dfff 100%);
+      box-shadow:inset 0 0 0 1px #fff,0 30px 80px #5973b31a
+    }
+    .visual-disc:before,.visual-disc:after{content:"";position:absolute;border:1px solid #9a9fe755;border-radius:50%;inset:25px}
+    .visual-disc:after{inset:62px;border-color:#59c9c455}
+    .spark{position:absolute;z-index:2;color:#8d71df;font-size:1.5rem}
+    .spark.one{top:65px;right:13%}.spark.two{bottom:83px;left:13%;color:#0da99f}
+    .phone{
+      position:relative;z-index:3;width:clamp(245px,27vw,300px);padding:8px;
+      border-radius:43px;background:linear-gradient(145deg,#f9fbff,#8792b0 18%,#252d48 50%,#080d20 83%,#b4bfd9);
+      border:1px solid #8997b8;box-shadow:0 35px 75px #1c31553a,0 8px 22px #172b4b22,inset 0 0 0 2px #ffffffaa;
+      transform:rotate(-3deg);transition:transform .35s ease
+    }
+    .phone:hover{transform:rotate(0) translateY(-6px)}
+    .phone-screen{overflow:hidden;border-radius:35px;aspect-ratio:356/785;background:#f4f2ff}
+    .phone-screen img{display:block;width:100%;height:100%;object-fit:fill}
+    .float-card{
+      position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:11px 15px;
+      border:1px solid #ffffffd9;border-radius:17px;background:#ffffffdf;backdrop-filter:blur(14px);
+      box-shadow:0 14px 35px #304d7b1b;color:#334466;font-weight:800;font-size:.83rem
+    }
+    .float-card .float-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#e7f8f5;color:#0d9e91}
+    .float-card.a{right:-2%;top:24%}.float-card.b{left:-1%;bottom:18%}
+    .float-card svg{width:18px;height:18px}
+    .trust-row{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto 24px;
+      padding:15px;border:1px solid #e6ebf5;border-radius:22px;background:#ffffffb8;
+      box-shadow:0 12px 32px #2c47720a
+    }
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:10px;color:#5e6b89;font-size:.9rem;font-weight:700;text-align:center}
+    .trust-item b{color:#1b9d93;font-size:1.15rem}
+    .section{padding:65px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 31px}
+    .section-kicker{color:#138f91;font-size:.88rem;font-weight:900;letter-spacing:.1px}
+    h2{font-size:clamp(1.8rem,3.2vw,2.55rem);line-height:1.4;margin:5px 0 9px;letter-spacing:-.6px}
+    .section-head p{margin:0;color:var(--muted)}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{
+      position:relative;overflow:hidden;padding:24px;border:1px solid #e7ebf4;border-radius:22px;
+      background:linear-gradient(145deg,#fff,#fbfcff);box-shadow:0 13px 35px #314c790a;transition:.23s
+    }
+    .feature:after{content:"";position:absolute;width:100px;height:100px;left:-50px;bottom:-55px;border-radius:50%;background:#e8eaff;opacity:.65}
+    .feature:hover{transform:translateY(-5px);box-shadow:0 20px 40px #314c7918;border-color:#d3dafa}
+    .feature-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(140deg,#eeeaff,#e5f7f6);font-size:1.4rem;margin-bottom:12px}
+    .feature h3{margin:0 0 5px;font-size:1.08rem}
+    .feature p{position:relative;z-index:1;margin:0;color:var(--muted);font-size:.91rem}
+    .themes{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .theme{
+      padding:20px 15px;text-align:center;border:1px solid #e5e9f3;border-radius:21px;
+      background:#fff;box-shadow:0 12px 30px #304a760b;transition:.2s
+    }
+    .theme:hover{transform:translateY(-4px)}
+    .theme-icon{display:block;font-size:2rem;margin-bottom:5px}
+    .theme strong{font-size:1.02rem}
+    .theme small{display:block;color:#8791aa;font-size:.78rem;margin-top:3px}
+    .theme:nth-child(1){background:linear-gradient(145deg,#fff9f0,#fff)}
+    .theme:nth-child(2){background:linear-gradient(145deg,#f0f2ff,#fff)}
+    .theme:nth-child(3){background:linear-gradient(145deg,#f5f9ff,#fff)}
+    .theme:nth-child(4){background:linear-gradient(145deg,#f8f0ff,#fff)}
+    .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;align-items:start}
+    .shot{margin:0;padding:8px;border:1px solid #e4e9f3;border-radius:20px;background:#fff;box-shadow:0 13px 32px #304a760d;transition:.2s}
+    .shot:hover{transform:translateY(-4px);box-shadow:0 18px 35px #304a7617}
+    .shot img{display:block;width:100%;height:auto;aspect-ratio:1/1.82;object-fit:contain;background:#f1f3fa;border-radius:14px}
+    .shot figcaption{text-align:center;color:#586786;padding:8px 3px 2px;font-size:.83rem;font-weight:700}
+    .download-panel{
+      position:relative;overflow:hidden;padding:42px 25px;border-radius:30px;text-align:center;color:white;
+      background:linear-gradient(115deg,#182f69 0%,#285fba 53%,#168f9b 100%);
+      box-shadow:0 25px 65px #2454a32b
+    }
+    .download-panel:before,.download-panel:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff22}
+    .download-panel:before{width:340px;height:340px;top:-210px;right:-90px}
+    .download-panel:after{width:280px;height:280px;bottom:-200px;left:-40px}
+    .download-panel>*{position:relative;z-index:1}
+    .download-panel .section-kicker{color:#b6fff1}
+    .download-panel h2{margin-top:7px}
+    .download-panel p{max-width:690px;margin:6px auto 21px;color:#e0eaff}
+    .download-panel .btn{background:white;color:#1f56a8;box-shadow:0 10px 25px #0b245a44}
+    .download-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:17px}
+    .meta-pill{padding:5px 12px;border:1px solid #ffffff42;border-radius:999px;background:#ffffff15;color:#edf5ff;font-size:.82rem}
+    .install-note{max-width:800px;margin:18px auto 0;color:#d4e5ff;font-size:.84rem}
+    .community-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .community-card{
+      display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px;
+      border:1px solid #e4eaf3;border-radius:23px;background:#fff;box-shadow:0 12px 34px #304a760b
+    }
+    .community-main{display:flex;align-items:center;gap:14px;min-width:0}
+    .community-icon{width:52px;height:52px;flex:none;border-radius:17px;display:grid;place-items:center;font-size:1.5rem}
+    .community-icon.tg{background:#e7f4ff;color:#1685c8}
+    .community-icon.ei{background:#fff0e7;color:#c45d2b}
+    .community-card h3{margin:0;font-size:1.05rem}
+    .community-card p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
+    .community-card .btn{min-height:42px;padding:8px 14px;font-size:.88rem;white-space:nowrap}
+    .community-card .tg-btn{background:#eaf5ff;color:#176ba8}
+    .community-card .ei-btn{background:#fff0e8;color:#a94e27}
+    .developer{
+      display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+      margin-top:23px;padding:17px 20px;border:1px solid #e5eaf4;border-radius:20px;
+      background:linear-gradient(110deg,#fff,#f8faff);color:#67738f
+    }
+    .developer strong{color:#243b68}
+    .developer-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#e9edff;color:#536dd0}
+    footer{padding:34px 0 42px;text-align:center;color:#8993aa;font-size:.84rem}
+    footer strong{color:#34486e}
+    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:8px}
+    .footer-links a{color:#627393}
+    .footer-links a:hover{color:#2459c5}
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;gap:12px;text-align:center;padding:35px 0 45px}
+      .hero-copy{margin:auto;max-width:760px}
+      .hero-copy>p{margin:auto}
+      .hero-actions{justify-content:center}
+      .hero-visual{min-height:560px}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .float-card.a{right:7%}.float-card.b{left:7%}
+    }
+    @media(max-width:650px){
+      .nav-wrap{padding:8px 0}
+      .nav{min-height:62px;padding:8px 11px;border-radius:17px}
+      .brand{font-size:1.25rem}
+      .brand-mark{width:40px;height:40px}
+      .nav-links{gap:0}
+      .nav-links a:not(.nav-action){display:none}
+      .nav-action{font-size:.82rem;padding:8px 12px}
+      .hero{padding:28px 0 35px}
+      h1{font-size:2.55rem}
+      .hero-copy>p{font-size:.96rem}
+      .hero-actions{display:grid;grid-template-columns:1fr;max-width:360px;margin:23px auto 13px}
+      .btn{width:100%}
+      .hero-visual{min-height:490px}
+      .visual-disc{width:min(350px,96%)}
+      .phone{width:min(68vw,258px);border-radius:37px;padding:7px}
+      .phone-screen{border-radius:30px}
+      .float-card{font-size:.72rem;padding:8px 10px;border-radius:13px}
+      .float-card.a{right:0;top:22%}.float-card.b{left:0;bottom:15%}
+      .trust-row{grid-template-columns:1fr;gap:9px;padding:13px}
+      .trust-item{font-size:.84rem}
+      .section{padding:45px 0}
+      .feature-grid{grid-template-columns:1fr}
+      .themes{grid-template-columns:repeat(2,1fr);gap:10px}
+      .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .community-grid{grid-template-columns:1fr}
+      .community-card{padding:15px;gap:8px}
+      .community-main{gap:10px}
+      .community-card .btn{padding:8px 10px;font-size:.8rem}
+      .download-panel{padding:32px 17px}
+      .developer{font-size:.9rem;text-align:center}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*:before,*:after{transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="top-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="nav-wrap">
+      <header class="nav">
+        <a class="brand" href="#" aria-label="صفحه اصلی چاپار">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.4 20.2 3.8c.8-.35 1.6.4 1.3 1.2l-6.1 15.2c-.3.8-1.4.9-1.8.1l-3.1-5.2-5.5-2.1c-.9-.3-.9-1.2 0-1.6Z" fill="currentColor"/><path d="m10.5 15.1 4.9-5.2" stroke="#6b5ad7" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </span>
+          <span>چاپار</span>
+        </a>
+        <nav class="nav-links" aria-label="ناوبری">
+          <a href="#features">امکانات</a>
+          <a href="#themes">پوسته‌ها</a>
+          <a href="#screens">تصاویر برنامه</a>
+          <a class="nav-action" href="#download">دانلود چاپار</a>
+        </nav>
+      </header>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> یک تجربه تازه برای پیامک‌های روزمره</span>
+          <h1>پیامک‌هایت را<br><span class="headline-gradient">با سلیقهٔ خودت</span><br>مدیریت کن.</h1>
+          <p>چاپار یک برنامه فارسی برای ارسال، دریافت و مدیریت پیامک‌هاست؛ با محیطی ساده و زیبا، دسترسی آسان به گفتگوها و چهار پوسته متفاوت برای ساختن تجربه‌ای که دوستش داری.</p>
+          <div class="hero-actions">
+            <a class="btn btn-download" href="Chapar-10.9.5-release-2.apk" download>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19v2h16v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              دانلود مستقیم نسخه اندروید
+            </a>
+            <a class="btn btn-telegram" href="https://t.me/chaparsm" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.2 18.3 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 13.6.8 12.1c-1.1-.3-1.1-1 .2-1.5L20 3.2c.9-.3 1.7.2 1.5 1Z"/></svg>
+              کانال تلگرام
+            </a>
+            <a class="btn btn-eitaa" href="https://eitaa.com/fadakph" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5.5 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 10h9M7.5 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              عضویت در کانال ایتا
+            </a>
+          </div>
+          <div class="hero-note">نسخه <strong>۱.۰.۹.۵</strong> · فایل نصب اندروید (APK) · پیامک معمولی با سیم‌کارت و بدون نیاز به اینترنت ارسال می‌شود.</div>
+        </div>
+
+        <div class="hero-visual" aria-label="نمایی از برنامه چاپار">
+          <div class="visual-disc"></div>
+          <span class="spark one">✦</span><span class="spark two">✧</span>
+          <div class="float-card a"><span class="float-icon">🎨</span><span>۴ پوسته اختصاصی</span></div>
+          <div class="float-card b"><span class="float-icon">💬</span><span>مدیریت ساده گفتگوها</span></div>
+          <div class="phone">
+            <div class="phone-screen"><img src="assets/hero-chat.webp" alt="نمای صفحه گفتگوی برنامه چاپار"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust-row" aria-label="ویژگی‌های برجسته">
+        <div class="trust-item"><b>✓</b> محیط کاملاً فارسی و راست‌چین</div>
+        <div class="trust-item"><b>✓</b> چهار پوسته برای سلیقه‌های متفاوت</div>
+        <div class="trust-item"><b>✓</b> دسترسی سریع به پیام‌ها و گفتگوها</div>
+      </div>
+
+      <section class="section" id="features">
+        <div class="section-head">
+          <span class="section-kicker">امکانات کاربردی</span>
+          <h2>همه‌چیز برای مدیریت راحت‌تر پیامک‌ها</h2>
+          <p>چاپار ابزارهای روزمره را در محیطی مرتب و ساده کنار هم قرار می‌دهد.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">💬</div><h3>ارسال و دریافت پیامک</h3><p>ارسال و دریافت پیامک‌های متنی با استفاده از سیم‌کارت گوشی.</p></article>
+          <article class="feature"><div class="feature-icon">🔎</div><h3>جست‌وجوی سریع</h3><p>گفتگوها و پیام‌های موردنظرت را سریع‌تر پیدا کن.</p></article>
+          <article class="feature"><div class="feature-icon">🗂️</div><h3>بایگانی گفتگوها</h3><p>گفتگوهای دلخواه را از صفحه اصلی کنار بگذار، بدون اینکه حذف شوند.</p></article>
+          <article class="feature"><div class="feature-icon">👥</div><h3>مدیریت مخاطبین</h3><p>شروع گفتگو با مخاطبین ذخیره‌شده یا شماره‌های جدید.</p></article>
+          <article class="feature"><div class="feature-icon">🎨</div><h3>شخصی‌سازی محیط</h3><p>رنگ‌ها، ظاهر و پوسته برنامه را مطابق سلیقه خودت انتخاب کن.</p></article>
+          <article class="feature"><div class="feature-icon">🔔</div><h3>تنظیم اعلان‌ها و صداها</h3><p>تنظیمات اعلان و صدای پیام‌ها را از داخل برنامه مدیریت کن.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="themes">
+        <div class="section-head">
+          <span class="section-kicker">ظاهر دلخواه تو</span>
+          <h2>چهار پوسته، چهار حال‌وهوا</h2>
+          <p>هر وقت خواستی حال‌وهوای پیامک‌هایت را عوض کن.</p>
+        </div>
+        <div class="themes">
+          <div class="theme"><span class="theme-icon">🏜️</span><strong>کویر</strong><small>گرم و آرام</small></div>
+          <div class="theme"><span class="theme-icon">🪐</span><strong>مدار</strong><small>تیره و مدرن</small></div>
+          <div class="theme"><span class="theme-icon">📄</span><strong>کاغذ</strong><small>ساده و کلاسیک</small></div>
+          <div class="theme"><span class="theme-icon">🌙</span><strong>رؤیا</strong><small>لطیف و رنگی</small></div>
+        </div>
+      </section>
+
+      <section class="section" id="screens">
+        <div class="section-head">
+          <span class="section-kicker">نگاهی از نزدیک</span>
+          <h2>چاپار را از نزدیک ببین</h2>
+          <p>تصاویر واقعی از بخش‌های مختلف برنامه؛ از صندوق پیامک تا تنظیمات و پوسته‌ها.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot"><img src="assets/inbox.webp" alt="صندوق پیامک چاپار" loading="lazy"><figcaption>صندوق پیامک</figcaption></figure>
+          <figure class="shot"><img src="assets/conversation.webp" alt="صفحه گفتگوی چاپار" loading="lazy"><figcaption>گفتگوها</figcaption></figure>
+          <figure class="shot"><img src="assets/themes.webp" alt="انتخاب پوسته در چاپار" loading="lazy"><figcaption>انتخاب پوسته</figcaption></figure>
+          <figure class="shot"><img src="assets/orbit.webp" alt="پوسته مدار چاپار" loading="lazy"><figcaption>پوسته مدار</figcaption></figure>
+          <figure class="shot"><img src="assets/dream.webp" alt="پوسته رؤیا چاپار" loading="lazy"><figcaption>پوسته رؤیا</figcaption></figure>
+          <figure class="shot"><img src="assets/banking.webp" alt="پیامک‌های بانکی در چاپار" loading="lazy"><figcaption>پیامک‌های بانکی</figcaption></figure>
+          <figure class="shot"><img src="assets/settings.webp" alt="تنظیمات چاپار" loading="lazy"><figcaption>تنظیمات و شخصی‌سازی</figcaption></figure>
+          <figure class="shot"><img src="assets/privacy.webp" alt="تنظیمات حریم خصوصی چاپار" loading="lazy"><figcaption>حریم خصوصی و امنیت</figcaption></figure>
+          <figure class="shot"><img src="assets/alerts.webp" alt="اعلان‌ها و صداهای چاپار" loading="lazy"><figcaption>اعلان‌ها و صداها</figcaption></figure>
+          <figure class="shot"><img src="assets/about.webp" alt="درباره برنامه چاپار" loading="lazy"><figcaption>درباره چاپار</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="download-panel">
+          <span class="section-kicker">آماده‌ای تجربه‌اش کنی؟</span>
+          <h2>چاپار را دریافت کن</h2>
+          <p>نسخه اندروید چاپار را دانلود کن و پیامک‌هایت را در محیطی فارسی، مرتب و قابل شخصی‌سازی مدیریت کن.</p>
+          <a class="btn" href="Chapar-10.9.5-release-2.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19v2h16v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            دریافت فایل نصب چاپار
+          </a>
+          <div class="download-meta">
+            <span class="meta-pill">نسخه ۱.۰.۹.۵</span>
+            <span class="meta-pill">حجم فایل: ۱۹.۹ مگابایت</span>
+            <span class="meta-pill">فرمت: APK</span>
+          </div>
+          <div class="install-note">برای ارسال و دریافت پیامک، دسترسی‌های لازم را تأیید و چاپار را به‌عنوان برنامه پیش‌فرض پیامک گوشی انتخاب کن. ارسال پیامک معمولی به اینترنت نیاز ندارد؛ هزینه آن طبق تعرفه اپراتور محاسبه می‌شود.</div>
+        </div>
+      </section>
+
+      <section class="section" id="channels">
+        <div class="section-head">
+          <span class="section-kicker">همراه چاپار بمان</span>
+          <h2>از کانال‌های ما باخبر شو</h2>
+          <p>برای دریافت خبرها، اطلاعیه‌ها و نسخه‌های جدید، به کانال‌های چاپار بپیوند.</p>
+        </div>
+        <div class="community-grid">
+          <article class="community-card">
+            <div class="community-main">
+              <span class="community-icon tg">➤</span>
+              <div><h3>کانال چاپار در تلگرام</h3><p>اخبار و اطلاعیه‌های چاپار</p></div>
+            </div>
+            <a class="btn tg-btn" href="https://t.me/chaparsm" target="_blank" rel="noopener">عضویت در تلگرام</a>
+          </article>
+          <article class="community-card">
+            <div class="community-main">
+              <span class="community-icon ei">✉</span>
+              <div><h3>کانال ایتا فدک</h3><p>همراه ما در ایتا باشید</p></div>
+            </div>
+            <a class="btn ei-btn" href="https://eitaa.com/fadakph" target="_blank" rel="noopener">عضویت در ایتا</a>
+          </article>
+        </div>
+        <div class="developer">
+          <span class="developer-mark">✦</span>
+          <span>توسعه‌دهنده:</span>
+          <strong>محمدرضا جباری</strong>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>چاپار</strong> · پیامک‌ها، با سلیقه تو
+      <div class="footer-links">
+        <a href="https://t.me/chaparsm" target="_blank" rel="noopener">کانال تلگرام</a>
+        <a href="https://eitaa.com/fadakph" target="_blank" rel="noopener">کانال ایتا</a>
+        <a href="#download">دانلود برنامه</a>
+      </div>
+      <div style="margin-top:12px">توسعه‌دهنده: محمدرضا جباری</div>
+    </footer>
+  </div>
+</body>
+</html>

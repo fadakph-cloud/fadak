@@ -1,0 +1,43 @@
+بسته انتشار صفحه دانلود چاپار در پوشه chapar-download
+====================================================
+
+این بسته برای آپلود در Repository موجود fadak آماده شده است.
+
+ساختار:
+fadak/
+└── chapar-download/
+    ├── index.html
+    ├── Chapar-10.9.5-release-2.apk
+    ├── .nojekyll
+    └── assets/
+        └── تصاویر برنامه
+
+روش آپلود در GitHub:
+1. ZIP را روی رایانه استخراج کنید.
+2. وارد Repository به نام fadak شوید.
+3. Add file > Upload files را انتخاب کنید.
+4. محتویات پوشه chapar-download را در مسیر chapar-download مخزن بارگذاری کنید.
+   اگر GitHub اجازه انتخاب پوشه را داد، خود پوشه chapar-download را انتخاب کنید؛
+   در غیر این صورت ابتدا پوشه را با Add file > Create new file و نام
+   chapar-download/index.html ایجاد کنید و سپس فایل‌ها و پوشه assets را در آن آپلود کنید.
+5. Commit changes را بزنید.
+
+لینک‌های صفحه:
+- کانال تلگرام: https://t.me/chaparsm
+- کانال ایتا: https://eitaa.com/fadakph
+- توسعه‌دهنده: محمدرضا جباری
+
+آدرس احتمالی صفحه پس از انتشار GitHub Pages:
+https://fadakph-cloud.github.io/fadak/chapar-download/
+
+نکته مهم درباره GitHub Pages:
+این آدرس فقط زمانی فعال می‌شود که تنظیمات فعلی Pages/Workflow مخزن، مسیر
+chapar-download را نیز منتشر کند. چون مخزن شما از قبل Workflow و انتشار فعال دارد،
+قبل از تغییر تنظیمات انتشار، وضعیت فایل‌های .github/workflows را بررسی کنید.
+این بسته هیچ فایل Workflow موجود مخزن را تغییر نمی‌دهد.
+
+دانلود APK در صفحه به‌صورت نسبی تنظیم شده است و از مسیر همان پوشه chapar-download
+فایل Chapar-10.9.5-release-2.apk را دریافت می‌کند.
+
+فونت:
+فونت Shabnam از CDN بارگیری می‌شود؛ برای نمایش دقیق آن، اینترنت لازم است.

@@ -941,7 +941,8 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
     'cafebazaar.ir': ['bazaar','com.farsitel.bazaar'],
     'myket.ir': ['myket','ir.mservices.market']
   };
-  if (canLaunch) {
+  const android = /Android/i.test(ua);
+  if (android) {
     for (const link of document.querySelectorAll('a.store, .store-action, .other-apps a')) {
       const web = new URL(link.href);
       const store = stores[web.hostname];
@@ -950,7 +951,11 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
       const [scheme, packageName] = store;
       const deepLink = link.dataset.android || scheme + '://details?id=' + match[1];
       if (deepLink !== scheme + '://details?id=' + match[1]) continue;
-      // Use a normal user-initiated anchor navigation, not a pop-up or a timer.
+      if (scheme === 'bazaar' && match[1] === 'ir.ziarat.ashuraarbaeen') {
+        link.href = deepLink;
+        continue;
+      }
+      if (!canLaunch) continue;
       link.href = deepLink.replace(scheme + ':', 'intent:') + '#Intent;scheme=' + scheme +
         ';package=' + packageName + ';action=android.intent.action.VIEW;S.browser_fallback_url=' +
         encodeURIComponent(web.href) + ';end';

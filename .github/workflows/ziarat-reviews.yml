@@ -56,6 +56,7 @@ jobs:
           # survive scheduled runs; the web record takes precedence when available.
           APP_REVIEWS = {
               'myket': [
+                  {'author': 'محمدرضا', 'text': 'برنامه خیلی زیبا و کاربردیه، مخصوصاً هماهنگی متن با صدای دلنشین آقای علی فانی و امکان استفاده بدون اینترنت. قابلیت ثبت روزهای زیارت هم ایده خیلی خوبیه و آدم رو به خو…', 'date': '', 'stars': 5, 'excerpt': True},
                   {'author': 'مهدیه مرادی', 'text': 'عالی', 'date': '۱۴۰۵/۰۹/۲۵', 'stars': 5},
               ],
           }
@@ -143,6 +144,10 @@ jobs:
               indexed = {review_key(r['author'], r['text']): r for r in reviews}
               for saved in APP_REVIEWS.get(source, []):
                   key = review_key(saved['author'], saved['text'])
+                  if saved.get('excerpt'):
+                      prefix = key[1].rstrip('…')[:30]
+                      if any(a == key[0] and body.startswith(prefix) for a, body in indexed):
+                          continue
                   if key in indexed:
                       item = indexed[key]
                       if not item.get('date'):

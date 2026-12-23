@@ -943,7 +943,7 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
   };
   const android = /Android/i.test(ua);
   if (android) {
-    for (const link of document.querySelectorAll('a.store, .store-action, .other-apps a, a.store-web[data-score="bazaar"]')) {
+    for (const link of document.querySelectorAll('a.store, .store-action, .other-apps a, a.store-web[href^="https://cafebazaar.ir/app/"], a.origin[href^="https://cafebazaar.ir/app/"]')) {
       const web = new URL(link.href);
       const store = stores[web.hostname];
       const match = /^\/app\/([a-zA-Z0-9_.]+)$/.exec(web.pathname);
@@ -951,8 +951,9 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
       const [scheme, packageName] = store;
       const deepLink = link.dataset.android || scheme + '://details?id=' + match[1];
       if (deepLink !== scheme + '://details?id=' + match[1]) continue;
-      if (scheme === 'bazaar' && !canLaunch) {
-        // Keep the HTTPS address in embedded browsers.
+      if (scheme === 'bazaar') {
+        link.href = 'intent://details?id=' + match[1] +
+          '#Intent;scheme=market;package=com.farsitel.bazaar;end';
         continue;
       }
       if (!canLaunch) continue;

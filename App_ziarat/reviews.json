@@ -1,0 +1,29 @@
+{
+  "package": "ir.ziarat.ashuraarbaeen",
+  "bazaar": {
+    "rating": 5.0,
+    "count": 1,
+    "reviews": [
+      {
+        "author": "صادق",
+        "text": "عالی",
+        "date": "۱۴۰۵/۰۹/۲۵",
+        "stars": 5
+      }
+    ]
+  },
+  "myket": {
+    "rating": null,
+    "count": 0,
+    "reviews": [
+      {
+        "author": "مهدیه مرادی",
+        "text": "عالی",
+        "date": "۱۴۰۵/۰۹/۲۵",
+        "stars": 5,
+        "via": "app"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-23T09:57:47+00:00"
+}

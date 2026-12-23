@@ -1246,10 +1246,10 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
   // for the documented GitHub Pages paths; otherwise load the adjacent file.
   const sources = [new URL('reviews.json', location.href)];
   const host = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-  const folder = location.pathname.match(/^\/(?:([a-z0-9._-]+)\/)?ziarat\/(?:index\.html)?$/i);
+  const folder = location.pathname.match(/^\/(?:([a-z0-9._-]+)\/)?App_ziarat\/(?:index\.html)?$/i);
   if (host && folder) {
     const repo = folder[1] || location.hostname;
-    sources.unshift(new URL('https://raw.githubusercontent.com/' + host[1] + '/' + repo + '/HEAD/ziarat/reviews.json'));
+    sources.unshift(new URL('https://raw.githubusercontent.com/' + host[1] + '/' + repo + '/HEAD/App_ziarat/reviews.json'));
   }
   const defaultText = 'دیدگاه‌های کاربران بازار و مایکت';
   const fallbackText = 'دیدگاه‌ها از نسخهٔ ذخیره‌شدهٔ سایت نمایش داده می‌شوند.';

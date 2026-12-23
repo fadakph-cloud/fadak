@@ -1,0 +1,282 @@
+name: Ziarat public reviews
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ziarat-reviews.yml'
+      - 'App_ziarat/index.html'
+permissions:
+  contents: write
+concurrency:
+  group: ziarat-public-reviews
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for both files on first upload
+        id: files
+        run: |
+          if test -f App_ziarat/index.html; then
+            echo 'ready=yes' >> "$GITHUB_OUTPUT"
+          else
+            echo '::warning::Upload both the Ziarat page and its review script.'
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.files.outputs.ready == 'yes'
+        with:
+          python-version: '3.12'
+      - name: Read public app pages
+        if: steps.files.outputs.ready == 'yes'
+        run: |
+          python -m pip install --disable-pip-version-check beautifulsoup4==4.13.5
+          python - <<'PYTHON'
+          """Refresh public store reviews and merge owner-supplied app screenshots."""
+          import json
+          import os
+          import re
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from bs4 import BeautifulSoup
+
+          PACKAGE = 'ir.ziarat.ashuraarbaeen'
+          URLS = {key: f'https://{domain}/app/{PACKAGE}' for key, domain in (
+              ('bazaar', 'cafebazaar.ir'), ('myket', 'myket.ir'))}
+          OUTPUT = Path('App_ziarat') / 'reviews.json'
+          LIMIT = 4 * 1024 * 1024
+          EMPTY = {'rating': None, 'count': 0, 'reviews': []}
+          # Manually transcribed from the app, not a store-wide rating. Edits here
+          # survive scheduled runs; the web record takes precedence when available.
+          APP_REVIEWS = {
+              'myket': [
+                  {'author': 'مهدیه مرادی', 'text': 'عالی', 'date': '۱۴۰۵/۰۹/۲۵', 'stars': 5},
+              ],
+          }
+          MONTHS = 'فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split()
+          FA_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
+
+
+          def public_date(value):
+              """Keep only absolute dates; Myket often writes the month in Persian."""
+              value = clean(value, 40).replace('\u200f', '').replace('ي', 'ی').strip()
+              named = re.fullmatch(r'(\d{1,2})\s+(\w+)\s+(\d{4})', value)
+              if named and named[2] in MONTHS:
+                  year, month, day = int(named[3]), MONTHS.index(named[2]) + 1, int(named[1])
+              else:
+                  numeric = re.fullmatch(r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})', value)
+                  if not numeric:
+                      return ''
+                  year, month, day = map(int, numeric.groups())
+              if not (1 <= month <= 12 and 1 <= day <= 31):
+                  return ''
+              return f'{year:04}/{month:02}/{day:02}'.translate(FA_DIGITS)
+
+
+          def download(url):
+              request = Request(url, headers={
+                  'User-Agent': 'Mozilla/5.0 (compatible; ZiaratReviews/1.0)',
+                  'Accept': 'text/html', 'Accept-Language': 'fa-IR,fa;q=0.9',
+              })
+              with urlopen(request, timeout=25) as response:
+                  if response.geturl().split('?')[0].rstrip('/') != url or response.status != 200:
+                      raise ValueError('unexpected store response')
+                  page = response.read(LIMIT + 1)
+                  if len(page) > LIMIT:
+                      raise ValueError('page exceeds size limit')
+              return page.decode('utf-8')
+
+
+          def clean(value, length):
+              if not isinstance(value, str):
+                  return ''
+              value = re.sub(r'[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]', '', value)
+              value = ' '.join(value.split())
+              return value if len(value) <= length else value[:length - 1] + '…'
+
+
+          def text(node):
+              return node.get_text(' ', strip=True) if node else ''
+
+
+          def app_schema(soup, url):
+              canonical = soup.select_one('link[rel="canonical"][href]')
+              if not canonical or canonical['href'].rstrip('/') != url:
+                  raise ValueError('incorrect app or challenge page')
+              for script in soup.select('script[type="application/ld+json"]'):
+                  try:
+                      blob = json.loads(script.get_text())
+                  except (TypeError, ValueError):
+                      continue
+                  for item in blob if isinstance(blob, list) else [blob]:
+                      if (isinstance(item, dict) and item.get('@type') in ('SoftwareApplication', 'MobileApplication')
+                              and item.get('url', url).rstrip('/') == url):
+                          return item
+              raise ValueError('no matching SoftwareApplication schema')
+
+
+          def star_value(value):
+              """A review's own score, never the overall store score."""
+              value = str(value or '').strip()
+              if re.fullmatch(r'\d(?:\.0+)?', value):
+                  score = int(value[0])
+                  return score if 1 <= score <= 5 else None
+              return None
+
+
+          def review_key(author, body):
+              # Ignore RTL marks and common Arabic/Persian spelling differences, but
+              # never collapse two users just because both wrote the same short text.
+              def normalized(s):
+                  return re.sub(r'[\s\u200b-\u200f\ufeff]+', '', s.translate(str.maketrans('يك', 'یک')))
+              return normalized(author), normalized(body)
+
+
+          def include_app_reviews(source, store):
+              reviews = list(store['reviews'])
+              indexed = {review_key(r['author'], r['text']): r for r in reviews}
+              for saved in APP_REVIEWS.get(source, []):
+                  key = review_key(saved['author'], saved['text'])
+                  if key in indexed:
+                      item = indexed[key]
+                      if not item.get('date'):
+                          item['date'] = saved['date']
+                          item.pop('firstSeen', None)
+                      if saved.get('stars'):
+                          item.setdefault('stars', saved['stars'])
+                  else:
+                      item = dict(saved, via='app')
+                      indexed[key] = item
+                      reviews.append(item)
+              return dict(store, reviews=reviews)
+
+
+          def parse(source, page):
+              soup = BeautifulSoup(page, 'html.parser')
+              app = app_schema(soup, URLS[source])
+              aggregate = app.get('aggregateRating') or {}
+              count = int(aggregate.get('ratingCount') or aggregate.get('reviewCount') or 0)
+              rating = float(aggregate['ratingValue']) if count else None
+              if count < 0 or (rating is not None and not 0 <= rating <= 5):
+                  raise ValueError('invalid rating')
+              reviews = []
+              seen = {}
+
+              def add(author, body, date='', stars=None):
+                  author, body = clean(author, 80), clean(body, 3500)
+                  if not body:
+                      return
+                  date, stars = public_date(date), star_value(stars)
+                  # JSON-LD may omit a date or score that exists on the same visible card.
+                  key = review_key(author, body)
+                  if key not in seen:
+                      if len(reviews) >= 12:
+                          return
+                      seen[key] = {'author': author, 'text': body, 'date': date}
+                      reviews.append(seen[key])
+                  entry = seen[key]
+                  if not entry['date']:
+                      entry['date'] = date
+                  if stars:
+                      entry.setdefault('stars', stars)
+
+              if source == 'bazaar':
+                  for card in soup.select('#reviews article'):
+                      rating_el = card.select_one('[aria-label*="of 5"], [aria-label*="از ۵"]')
+                      match = re.search(r'(\d)\s*(?:of|از)\s*[5۵]', rating_el['aria-label']) if rating_el else None
+                      add(text(card.select_one('header')), text(card.select_one('p')),
+                          text(card.select_one('[class*="reviewMetadata"] > span, time')),
+                          match.group(1) if match else None)
+              # Some pages only expose the first few reviews in their structured data.
+              if source == 'myket' or not reviews:
+                  items = app.get('review') or []
+                  for item in items if isinstance(items, list) else [items]:
+                      if not isinstance(item, dict):
+                          continue
+                      author = item.get('author', '')
+                      if isinstance(author, dict):
+                          author = author.get('name', '')
+                      score = item.get('reviewRating') or {}
+                      add(author, item.get('reviewBody', ''), item.get('datePublished', ''),
+                          score.get('ratingValue') if isinstance(score, dict) else None)
+              if source == 'myket':
+                  for card in soup.select('.user-review-wrapper .comment-box'):
+                      name = card.select_one('.avatar-wrapper > span:not(.date)')
+                      score = text(card.select_one('.rating-stars')).count('★')
+                      if name:
+                          for stars in name.select('.rating-stars'):
+                              stars.decompose()
+                      add(text(name), text(card.select_one('p')), text(card.select_one('.date')), score)
+              if not reviews and (app.get('review') or soup.select_one('#reviews article, .user-review-wrapper .comment-box')):
+                  raise ValueError('review markup has changed')
+              if reviews and all(item['date'] for item in reviews):
+                  reviews.sort(key=lambda item: tuple(map(int, re.split(r'[-/]', item['date']))), reverse=True)
+              return {'rating': rating, 'count': count, 'reviews': reviews}
+
+
+          def update(path=OUTPUT, fetch=download):
+              old = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+              if old and old.get('package') != PACKAGE:
+                  raise ValueError('unrelated data file')
+              result = {'package': PACKAGE}
+              now = datetime.now(timezone.utc).isoformat(timespec='seconds')
+              failures = 0
+              for source, url in URLS.items():
+                  previous = old.get(source, EMPTY)
+                  previous = dict(previous, reviews=[r for r in previous['reviews'] if r.get('via') != 'app'])
+                  try:
+                      current = parse(source, fetch(url))
+                      if previous['reviews'] and not current['reviews'] and current['count']:
+                          raise ValueError('reviews disappeared while rating is still present; check store markup')
+                      if (previous['rating'] is not None or previous['reviews']) and current == EMPTY:
+                          raise ValueError('ratings and comments unavailable; check manually')
+                      # Keep a stable discovery time for sorting when the store hides dates.
+                      # It is never displayed as a publication date.
+                      known = {review_key(r['author'], r['text']): r for r in previous['reviews']}
+                      for item in current['reviews']:
+                          past = known.get(review_key(item['author'], item['text']))
+                          if not item['date']:
+                              item['firstSeen'] = (past.get('firstSeen') or old.get('updatedAt') or now) if past else now
+                      index = {key: i for i, key in enumerate(known)}
+                      if not all(r['date'] for r in current['reviews']):
+                          current['reviews'].sort(key=lambda r: index.get(review_key(r['author'], r['text']), -1))
+                      print(source, 'public reviews:', len(current['reviews']))
+                  except Exception as exc:
+                      failures += 1
+                      current = previous
+                      print(f'::warning::{source}: {type(exc).__name__}; kept previous data', file=sys.stderr)
+                  result[source] = include_app_reviews(source, current)
+              if failures == len(URLS):
+                  return failures
+              # Avoid a new commit on every poll. This is a change time, not a check time.
+              if not old.get('updatedAt') or any(old.get(k) != result[k] for k in URLS):
+                  result['updatedAt'] = now
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  tmp = path.with_suffix('.json.tmp')
+                  tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                  os.replace(tmp, path)
+                  print('Updated', path.name)
+              else:
+                  print('No change')
+              return failures
+
+
+          if __name__ == '__main__':
+              sys.exit(1 if update() == len(URLS) else 0)
+
+          PYTHON
+      - name: Save only changed reviews
+        if: steps.files.outputs.ready == 'yes'
+        run: |
+          git add -- App_ziarat/reviews.json
+          if git diff --cached --quiet -- App_ziarat/reviews.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Ziarat public reviews' -- App_ziarat/reviews.json
+          git push origin HEAD:"$GITHUB_REF_NAME"

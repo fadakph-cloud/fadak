@@ -305,6 +305,12 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
 .feed-head{border:0;padding-block:19px 13px}
 #review-feed{display:flex;flex-direction:column;gap:12px;border-radius:20px}
 #review-feed:focus-visible{outline-offset:3px}
+.review-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.review-filters button{min-height:40px;padding:4px clamp(8px,2.6vw,17px);border-radius:22px;font-size:14px;font-weight:650;border:1px solid var(--line);color:var(--muted);background:var(--card2)}
+.review-filters button:hover,.review-filters button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#3ac5a51a}
+.review-filters span{margin-inline-start:4px;font-weight:800}
+.review-source{display:block;color:var(--muted);font-size:12px;line-height:1.8;margin-top:10px}
+.is-next .review-source{display:none}
 .review-stage.paged{margin-bottom:0;touch-action:pan-y pinch-zoom;overscroll-behavior-inline:contain}
 .paged #review-feed{gap:0}
 .review-stage .opinion{position:relative;isolation:isolate;overflow:hidden;padding:21px 26px 24px;border:1px solid rgb(var(--brand)/.3);border-radius:21px;background:radial-gradient(ellipse 68% 190% at 95% -70%,rgb(var(--brand)/.16),transparent),linear-gradient(115deg,#102b36,#123639);box-shadow:0 14px 27px -20px #001117e6,inset 0 1px #fff1}
@@ -369,6 +375,60 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
  #review-peek{padding-left:7px}
 }
 
+/* Studio channels: below the scene on desktop, below the store links on phones. */
+@media(min-width:821px){
+  .panorama{display:grid;grid-template-columns:100%;grid-template-rows:minmax(var(--scene-height,clamp(642px,49.3vw,815px)),auto) auto}
+  .panorama::after,.intro,.painting,.scroll{grid-row:1/2}
+  .fadak{grid-row:2/3;margin-bottom:26px}
+}
+@media(min-width:821px) and (max-width:1220px){.panorama{--scene-height:594px}}
+@media(min-width:821px) and (max-width:1060px){.panorama{--scene-height:555px}}
+@media(min-width:821px) and (max-width:940px){.panorama{--scene-height:505px}}
+@media(min-width:1061px) and (max-width:1320px){nav{gap:16px;font-size:14px}}
+.fadak{
+  position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;border-radius:var(--radius);
+  display:grid;grid-template-areas:'art title links' 'art note links';grid-template-columns:15% 1fr auto;
+  column-gap:2%;padding:14px 3% 14px 1.5%;align-items:center;
+  background:radial-gradient(ellipse 28% 125% at 91% 50%,#1a897774,transparent),radial-gradient(ellipse 32% 100% at 12% 120%,#186ea54d,transparent),linear-gradient(108deg,#0c2939,#09232e 46%,#0b3737) padding-box,linear-gradient(118deg,#428298,#18404e 42%,#74d5ba 77%,#ffdb93) border-box;
+  box-shadow:inset 0 1px 15px #9ce9ff08,0 16px 30px -24px #000b;
+}
+.fadak::before,.fadak::after{content:'';position:absolute;z-index:-1;pointer-events:none}
+.fadak::before{inset:0;background:var(--medal) 113% 50%/43% auto no-repeat,var(--medal) -22% 35%/41% auto no-repeat;opacity:.115}
+.fadak::after{top:0;right:7%;height:1px;width:26%;background:linear-gradient(90deg,transparent,#fff9ce,transparent);box-shadow:0 1px 17px #f1dd99b0}
+.fadak-art{grid-area:art;width:100%;max-width:175px;filter:drop-shadow(0 6px 10px #001b2585)}
+.fadak-heading{grid-area:title;align-self:end}
+.fadak-heading span{color:#ffda94;font-size:14px;font-weight:670;display:flex;gap:7px;align-items:center}
+.fadak-heading h2{font-size:clamp(28px,2.45vw,37px);color:#f0fff9;letter-spacing:-.65px;line-height:1.45;font-weight:900}
+.fadak p{grid-area:note;align-self:start;font-size:15px;line-height:1.85;color:#d1e8e8;text-wrap:pretty;margin-top:3px}
+.fadak-links{grid-area:links;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.fadak-links a{position:relative;display:flex;align-items:center;gap:10px;padding:14px;min-height:76px;line-height:1.6;border-radius:18px;font-size:16px;font-weight:850;border:1px solid #ffffffab;box-shadow:inset 0 2px 2px #fff9,0 8px 22px -9px #0007;white-space:nowrap}
+.fd-eitaa{background:linear-gradient(112deg,#ffe2c4,#fffaf1);color:#623009;--glow:#ff973c75}
+.fd-telegram{background:linear-gradient(112deg,#c5eaff,#f0faff);color:#083c60;--glow:#37baff75}
+.fadak-links .icon{width:18px;height:18px;opacity:.8;margin-inline-start:auto;transition:transform .2s}
+.fd-logo{width:41px;height:auto;flex:none;filter:drop-shadow(0 4px 5px var(--glow))}
+.fadak-links bdi{display:block;text-align:right;font-size:12px;font-weight:560;opacity:.82;letter-spacing:.2px}
+.fadak-links a:focus-visible{outline-color:#fff3b4}
+@media(hover:hover){.fadak-links a:hover{transform:translateY(-3px);box-shadow:0 8px 25px -6px var(--glow)}.fadak-links a:hover .icon{transform:translate(-2px,-2px)}}
+.fadak-links a:active{transform:scale(.98)}
+@media(prefers-reduced-motion:no-preference){.fadak-art{animation:fd-float 5s ease-in-out infinite}}
+@keyframes fd-float{50%{transform:translateY(-4px) rotate(2deg)}}
+@media(max-width:1110px){
+  .fadak{padding:18px 2%;column-gap:1.5%;grid-template-columns:14% 1fr auto}
+  .fadak p{font-size:14px}.fadak-links{gap:10px}.fadak-links a{gap:7px;padding:10px;font-size:14px;min-height:66px;border-radius:15px}.fd-logo{width:34px}
+}
+@media(max-width:940px){.fadak-links .icon{display:none}}
+@media(max-width:820px){
+  .fadak{grid-template-areas:'art title' 'note note' 'links links';grid-template-columns:90px 1fr;max-width:490px;column-gap:9px;padding:12px 17px 17px;margin-top:21px}
+  .fadak::before{background-position:145% -62%, -97% 144%;background-size:72% auto,65% auto}
+  .fadak-heading{align-self:center}.fadak-heading span{font-size:13px}.fadak-heading h2{font-size:26px}
+  .fadak p{margin:5px 0 13px;text-wrap:balance;font-size:14px;line-height:1.8}
+  .fadak-links a{justify-content:center;gap:10px;min-height:60px;padding:8px 6px}
+  .fadak-links bdi{font-size:11.5px}.fadak-links .icon{display:block;margin-inline-start:4px;width:16px}
+  .painting{margin-top:0}
+}
+@media(max-width:480px){.fadak-links .icon{display:none}.fadak-links a{gap:8px}.fadak{padding:10px 14px 15px;grid-template-columns:80px 1fr}.fadak-links{gap:9px}.fd-logo{width:32px}}
+@media(max-width:385px){.fadak{padding-inline:11px;grid-template-columns:73px 1fr}.fadak p{font-size:13px}.fadak-links{gap:7px}.fadak-links a{font-size:13px;gap:6px}.fd-logo{width:29px}}
+@media(max-width:350px){.fadak-links a{font-size:12px;padding-inline:3px;gap:5px}.fd-logo{width:26px}.fadak-links bdi{font-size:10px}}
   </style>
 </head>
 <body id="top">
@@ -454,6 +514,7 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="data:image/webp;base64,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" width="46" height="46" alt="">زیارت عاشورا</a>
     <nav id="nav" aria-label="منوی اصلی">
+      <a href="#support">پشتیبانی</a>
       <a href="#features">امکانات</a>
       <a href="#screens">تصاویر برنامه</a>
       <a href="#reviews">دیدگاه‌ها</a>
@@ -480,6 +541,46 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
         </div>
         <div class="facts"><span><svg class="icon android" viewBox="0 0 24 24" aria-hidden="true"><use href="#android"/></svg>برای اندروید</span><i></i><span><svg class="icon offline" viewBox="0 0 24 24" aria-hidden="true"><use href="#offline"/></svg>پخش آفلاین</span><button type="button" class="qr-open" aria-controls="store-sheet" aria-haspopup="dialog" hidden><svg class="icon qr-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#qr-i"/></svg>لینک وب و <bdi dir="ltr">QR</bdi></button></div>
       </div>
+      <section class="wrap fadak" id="support" aria-labelledby="fadak-title">
+        <svg class="fadak-art" viewBox="0 0 180 150" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="fd-bubble" x1=".24" x2=".7" y1="0" y2="1"><stop stop-color="#c2fff0"/><stop offset=".32" stop-color="#6ef5d5"/><stop offset=".75" stop-color="#21c4af"/><stop offset="1" stop-color="#0a968e"/></linearGradient>
+            <linearGradient id="fd-gold" x1=".22" x2=".66" y1="0" y2="1"><stop stop-color="#fffbe0"/><stop offset=".55" stop-color="#ffdc8e"/><stop offset="1" stop-color="#ed9a3d"/></linearGradient>
+            <path id="fd-star" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z"/>
+            <path id="fd-chat" d="M50 0C22 0 0 18 0 42Q0 60 17 73L13 88Q12 93 18 91L39 83C72 88 100 70 100 42C100 18 78 0 50 0Z"/>
+          </defs>
+          <g fill="none" stroke="#83ffdb" stroke-opacity=".31"><circle cx="91" cy="75" r="68" stroke-dasharray="1 5" stroke-linecap="round"/><ellipse cx="91" cy="75" rx="91" ry="33" transform="rotate(-27 91 75)"/></g>
+          <g transform="translate(37 25) rotate(-10 50 42)">
+            <use href="#fd-chat" fill="#006e70" y="5"/>
+            <use href="#fd-chat" fill="url(#fd-bubble)" stroke="#ceffed" stroke-opacity=".72" stroke-width="1.5"/>
+            <path d="M50 63C45 59 27 48 27 36C27 23 43 19 50 30C57 19 73 23 73 36C73 48 55 59 50 63Z" fill="#038576"/>
+            <path d="M50 60C45 56 27 45 27 33C27 20 43 16 50 27C57 16 73 20 73 33C73 45 55 56 50 60Z" fill="#ffffec"/>
+          </g>
+          <g transform="translate(153 73) rotate(11 -30 22) scale(-.63 .63)">
+            <use href="#fd-chat" y="5" fill="#c1762a"/><use href="#fd-chat" fill="url(#fd-gold)" stroke="#fff4c3" stroke-width="2"/>
+            <g fill="#844117"><circle cx="30" cy="43" r="6"/><circle cx="50" cy="43" r="6"/><circle cx="70" cy="43" r="6"/></g>
+          </g>
+          <g fill="#ffdf90"><use href="#fd-star" x="141" y="26"/><use href="#fd-star" x="24" y="82"/><circle cx="68" cy="131" r="2.4"/></g>
+          <g fill="#b1ffef"><use href="#fd-star" transform="translate(35 34) scale(.6)"/><use href="#fd-star" transform="translate(161 66) scale(.75)"/><circle cx="112" cy="12" r="2"/></g>
+        </svg>
+        <div class="fadak-heading">
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#headset"/></svg>کانال‌های پشتیبانی</span>
+          <h2 id="fadak-title">فدک استدیو</h2>
+        </div>
+        <p>برای دریافت راهنمایی و خبرهای نسخه‌های جدید، عضو کانال‌های ما شوید.</p>
+        <div class="fadak-links">
+          <a class="fd-eitaa" href="https://eitaa.com/fadak_dev" rel="noopener noreferrer" target="_blank" aria-label="عضویت در کانال فدک استدیو در ایتا">
+            <svg class="fd-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ff7429"/><path fill="white" d="M45 86C22 86 13 65 20 43C27 21 47 9 64 15C80 21 82 40 68 51C57 60 48 59 45 73C39 69 36 63 42 56C35 52 35 43 43 38C42 46 49 49 58 47C72 44 69 30 55 30C39 30 25 47 30 62C36 79 53 71 65 62L79 51C83 48 86 50 83 55C74 69 63 86 45 86Z"/></svg>
+            <span>عضویت در ایتا<bdi dir="ltr">@fadak_dev</bdi></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#exit"/></svg>
+          </a>
+          <a class="fd-telegram" href="https://t.me/fadak_dev" rel="noopener noreferrer" target="_blank" aria-label="عضویت در کانال فدک استدیو در تلگرام">
+            <svg class="fd-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#199fdf"/><path fill="white" d="M21 47L74 25Q80 23 79 30L71 73Q70 79 64 76L43 62Q39 59 44 55L65 36Q67 33 63 35L35 53Q32 55 27 53L20 51Q15 49 21 47Z"/></svg>
+            <span>عضویت در تلگرام<bdi dir="ltr">@fadak_dev</bdi></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#exit"/></svg>
+          </a>
+        </div>
+      </section>
       <div class="painting">
         <i class="glint first" aria-hidden="true"></i><i class="glint second" aria-hidden="true"></i><i class="glint third" aria-hidden="true"></i>
         <div class="hero-phone">
@@ -487,7 +588,7 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
           <div class="voice" aria-hidden="true"><span><svg class="icon headset" viewBox="0 0 24 24" aria-hidden="true"><use href="#headset"/></svg></span><div>قرائت علی فانی<span class="wave"><i style="--height:3px"></i><i style="--height:6px"></i><i style="--height:4px"></i><i style="--height:10px"></i><i style="--height:6px"></i><i style="--height:12px"></i><i style="--height:16px"></i><i style="--height:8px"></i><i style="--height:5px"></i><i style="--height:10px"></i><i style="--height:14px"></i><i style="--height:10px"></i><i style="--height:3px"></i><i style="--height:7px"></i><i style="--height:12px"></i><i style="--height:16px"></i><i style="--height:8px"></i><i style="--height:6px"></i><i style="--height:10px"></i><i style="--height:13px"></i><i style="--height:4px"></i><i style="--height:8px"></i><i style="--height:5px"></i><i style="--height:4px"></i><i style="--height:8px"></i><i style="--height:12px"></i><i style="--height:7px"></i><i style="--height:4px"></i><i style="--height:6px"></i><i style="--height:3px"></i></span></div></div>
         </div>
       </div>
-      <a href="#features" class="scroll" aria-label="دیدن امکانات برنامه"><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></a>
+      <a href="#support" class="scroll" aria-label="کانال‌های پشتیبانی فدک استدیو"><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></a>
     </div>
   </section>
 
@@ -568,15 +669,29 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
     <div class="heading"><div class="eyebrow"><svg class="icon ornament" viewBox="0 0 46 20" aria-hidden="true"><use href="#ornament"/></svg>دیدگاه‌ها<svg class="icon ornament" viewBox="0 0 46 20" aria-hidden="true"><use href="#ornament"/></svg></div><h2 id="reviews-title">از نگاه <em>کاربران</em></h2></div>
     <div class="review-stream">
       <div class="feed-head">
-        <h3><svg class="icon opinion-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#opinion-i"/></svg><span id="feed-count">۲ دیدگاه</span></h3>
+        <h3><svg class="icon opinion-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#opinion-i"/></svg><span id="feed-count">۴ دیدگاه</span></h3>
         <div class="feed-scores"><a class="store-web" href="http://cafebazaar.ir/app/?id=ir.ziarat.ashuraarbaeen&amp;ref=share" data-score="bazaar" rel="noopener">
-          <span>امتیاز بازار</span><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><b class="score-value">۵</b><span class="votes">(۱ رأی)</span>
+          <span>امتیاز بازار</span><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><b class="score-value">۵</b><span class="votes">(۲ رأی)</span>
         </a> <a class="store-web" href="https://myket.ir/app/ir.ziarat.ashuraarbaeen" data-score="myket" rel="noopener" hidden>
           <span>امتیاز مایکت</span><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><b class="score-value"></b><span class="votes">(۰ رأی)</span>
         </a></div>
       </div>
+      <div class="review-filters" role="group" aria-label="انتخاب فروشگاه برای نمایش دیدگاه‌ها" hidden>
+        <button type="button" data-filter="all" aria-controls="review-feed" aria-pressed="true">همه <span>۴</span></button>
+        <button type="button" data-filter="bazaar" aria-controls="review-feed" aria-pressed="false">بازار <span>۲</span></button>
+        <button type="button" data-filter="myket" aria-controls="review-feed" aria-pressed="false">مایکت <span>۲</span></button>
+      </div>
       <div class="review-stage">
         <ol id="review-feed" role="list" aria-label="دیدگاه‌های کاربران بازار و مایکت">
+          <li class="opinion" data-source="bazaar">
+            <div class="opinion-head"><div class="byline"><bdi class="reviewer">Aina_ammarr</bdi><a class="origin" href="https://cafebazaar.ir/app/ir.ziarat.ashuraarbaeen">کافه‌بازار</a></div><bdi class="posted" dir="ltr">۱۴۰۵/۱۰/۰۲</bdi><span class="vote-stars" role="img" aria-label="۵ از ۵ ستاره">★★★★★</span></div>
+            <div class="opinion-text"><blockquote dir="auto">اگه دنبال یه برنامه ساده و زیبا برای خوندن زیارت عاشورا و اربعین هستید، حتما نصبش کنید، پیشنهاد می کنم. التماس دعا 🌹</blockquote></div>
+          </li>
+          <li class="opinion" data-via="app" data-source="myket">
+            <div class="opinion-head"><div class="byline"><bdi class="reviewer">محمدرضا</bdi><a class="origin" href="https://myket.ir/app/ir.ziarat.ashuraarbaeen">مایکت</a></div><span class="vote-stars" role="img" aria-label="۵ از ۵ ستاره">★★★★★</span></div>
+            <div class="opinion-text"><blockquote dir="auto">برنامه خیلی زیبا و کاربردیه، مخصوصاً هماهنگی متن با صدای دلنشین آقای علی فانی و امکان استفاده بدون اینترنت. قابلیت ثبت روزهای زیارت هم ایده خیلی خوبیه و آدم رو به خو…</blockquote></div>
+            <small class="review-source">بخشی از دیدگاه · ثبت دستی از روی اپ مایکت</small>
+          </li>
           <li class="opinion" data-via="app" data-source="myket">
           <div class="opinion-head">
             <div class="byline"><bdi class="reviewer">مهدیه مرادی</bdi>
@@ -586,6 +701,7 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
             <span class="vote-stars" role="img" aria-label="۵ از ۵ ستاره"><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></span>
           </div>
           <div class="opinion-text"><svg class="icon quote" viewBox="0 0 24 24" aria-hidden="true"><use href="#quote"/></svg><blockquote id="comment-0" class="brief" dir="auto" cite="https://myket.ir/app/ir.ziarat.ashuraarbaeen">عالی</blockquote></div>
+          <small class="review-source">ثبت دستی از روی اپ مایکت</small>
           <button type="button" class="read-rest" aria-expanded="false" hidden>ادامهٔ دیدگاه</button>
         </li>
           <li class="opinion" data-source="bazaar">
@@ -927,7 +1043,7 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
 
 })();
 </script>
-<script id="review-snapshot" type="application/json">{"package":"ir.ziarat.ashuraarbaeen","bazaar":{"rating":5.0,"count":1,"reviews":[{"author":"صادق","text":"عالی","date":"۱۴۰۵/۰۹/۲۵","stars":5}]},"myket":{"rating":null,"count":0,"reviews":[{"author":"مهدیه مرادی","text":"عالی","date":"۱۴۰۵/۰۹/۲۵","stars":5,"via":"app"}]},"updatedAt":"2026-12-23T08:26:46+00:00"}</script>
+<script id="review-snapshot" type="application/json">{"package":"ir.ziarat.ashuraarbaeen","bazaar":{"rating":5,"count":2,"reviews":[{"author":"Aina_ammarr","text":"اگه دنبال یه برنامه ساده و زیبا برای خوندن زیارت عاشورا و اربعین هستید، حتما نصبش کنید، پیشنهاد می کنم. التماس دعا 🌹","date":"۱۴۰۵/۱۰/۰۲","stars":5},{"author":"صادق","text":"عالی","date":"۱۴۰۵/۰۹/۲۵","stars":5}]},"myket":{"rating":null,"count":0,"reviews":[{"author":"محمدرضا","text":"برنامه خیلی زیبا و کاربردیه، مخصوصاً هماهنگی متن با صدای دلنشین آقای علی فانی و امکان استفاده بدون اینترنت. قابلیت ثبت روزهای زیارت هم ایده خیلی خوبیه و آدم رو به خو…","date":"","stars":5,"excerpt":true,"via":"app"},{"author":"مهدیه مرادی","text":"عالی","date":"۱۴۰۵/۰۹/۲۵","stars":5,"via":"app"}]},"updatedAt":"2026-12-23T17:13:44+00:00"}</script>
 <script>
 /* Store access: use the exact schemes advertised in each app's al:android:url.
    Only intent-capable browsers get an Android intent, always with a web fallback.
@@ -1007,7 +1123,9 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
-  const keys = ['myket','bazaar'];
+  const keys = ['bazaar','myket'];
+  const filters = $('.review-filters');
+  let filter = 'all';
   const numbers = new Intl.NumberFormat('fa-IR', {maximumFractionDigits:2});
   const fa = n => numbers.format(n);
   const feed = $('#review-feed');
@@ -1068,7 +1186,13 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
   // Store links, names and logos come only from the local templates.
   function newRow(key, r) {
     const row = $('#row-' + key).content.firstElementChild.cloneNode(true);
-    if (r.via === 'app') row.dataset.via = 'app';
+    if (r.via === 'app') {
+      row.dataset.via = 'app';
+      const note = document.createElement('small');
+      note.className = 'review-source';
+      note.textContent = (r.excerpt ? 'بخشی از دیدگاه · ' : '') + 'ثبت دستی از روی اپ ' + (key === 'bazaar' ? 'بازار' : 'مایکت');
+      row.append(note);
+    }
     const find = s => row.querySelector(s);
     find('.reviewer').textContent = r.author.trim() || 'کاربر';
     const date = find('.posted');
@@ -1212,16 +1336,26 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
     },true);
   }
   function render(data) {
-    const signature = JSON.stringify(keys.map(k => data[k]));
-    if (previous === signature) return false;
     const list = combined(data);
+    if (!list.some(item => item.key === filter)) filter = 'all';
+    const signature = JSON.stringify([filter, ...keys.map(k => data[k])]);
+    if (previous === signature) return false;
+    for (const button of filters.querySelectorAll('button')) {
+      const key = button.dataset.filter;
+      const count = key === 'all' ? list.length : data[key].reviews.length;
+      button.hidden = !count;
+      button.querySelector('span').textContent = fa(count);
+      button.setAttribute('aria-pressed', String(filter === key));
+    }
+    filters.hidden = !list.length;
     const next = new Map();
     const keep = active && (active !== feed.firstElementChild || stage.contains(document.activeElement) ||
                             active.querySelector('[aria-expanded="true"]'));
     if (!previous) feed.replaceChildren();
     // Keep expanded text and focused controls intact while adding new reviews.
     for (const {key,r} of list) {
-      const id = JSON.stringify([key,r.author,r.text,r.date,r.stars,r.via]);
+      if (filter !== 'all' && key !== filter) continue;
+      const id = JSON.stringify([key,r.author,r.text,r.date,r.stars,r.via,r.excerpt]);
       if (!next.has(id)) next.set(id, rows.get(id) || newRow(key,r));
     }
     for (const [id,old] of rows) if (!next.has(id)) {
@@ -1235,27 +1369,42 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
     }
     rows = next;
     previous = signature;
-    $('#feed-count').textContent = fa(rows.size) + ' دیدگاه';
+    $('#feed-count').textContent = fa(list.length) + ' دیدگاه';
     stage.hidden = !rows.size;
     $('.no-posts').hidden = !!rows.size;
     if (!keep || active.parentNode !== feed) active = feed.firstElementChild;
     displayRows();
     return true;
   }
-  render(initial);
-  if (!/^https?:$/.test(location.protocol)) return;
-
-  // Scheduled commits may not trigger a Pages build. Prefer the default branch
-  // for the documented GitHub Pages paths; otherwise load the adjacent file.
-  const sources = [new URL('reviews.json', location.href)];
-  const host = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-  const folder = location.pathname.match(/^\/(?:([a-z0-9._-]+)\/)?App_ziarat\/(?:index\.html)?$/i);
-  if (host && folder) {
-    const repo = folder[1] || location.hostname;
-    sources.unshift(new URL('https://raw.githubusercontent.com/' + host[1] + '/' + repo + '/HEAD/App_ziarat/reviews.json'));
+  const cacheKey = 'reviews:' + initial.package;
+  let current = initial;
+  function usable(data) {
+    return data && data.package === initial.package && keys.every(k => validStore(data[k])) &&
+      typeof data.updatedAt === 'string' && Date.parse(data.updatedAt) >= updated;
   }
+  try {
+    const saved = JSON.parse(localStorage.getItem(cacheKey));
+    if (usable(saved) && Date.parse(saved.updatedAt) > updated) current = saved;
+  } catch {} // Private or file browsing may disable storage.
+  updated = Date.parse(current.updatedAt);
+  render(current);
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button[data-filter]');
+    if (!button || button.dataset.filter === filter) return;
+    filter = button.dataset.filter;
+    active = null;
+    render(current);
+  });
+
+  // The repository can update before Pages. Also support a downloaded HTML file.
+  const sources = [
+    'https://raw.githubusercontent.com/fadakph-cloud/fadak/main/App_ziarat/reviews.json',
+    /^https?:$/.test(location.protocol) ? new URL('reviews.json', location.href).href :
+      'https://fadakph-cloud.github.io/fadak/App_ziarat/reviews.json'
+  ];
   const defaultText = 'دیدگاه‌های کاربران بازار و مایکت';
-  const fallbackText = 'دیدگاه‌ها از نسخهٔ ذخیره‌شدهٔ سایت نمایش داده می‌شوند.';
+  const fallbackText = 'دریافت دیدگاه‌ها ممکن نشد. آخرین نسخهٔ ذخیره‌شده را می‌بینید.';
+  reload.hidden = false;
   let busy = false, lastCheck = 0, clearNotice;
   function notify(message, transient = false) {
     clearTimeout(clearNotice);
@@ -1269,10 +1418,7 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
       const response = await fetch(url, {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
       if (!response.ok) return null;
       const data = await response.json();
-      if (!data || data.package !== initial.package || !keys.every(k => validStore(data[k]))) return null;
-      const stamp = Date.parse(data.updatedAt);
-      if (!Number.isFinite(stamp) || stamp < updated) return null;
-      return data;
+      return usable(data) ? data : null;
     } catch { return null; }
     finally { clearTimeout(limit); }
   }
@@ -1283,19 +1429,25 @@ html:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:0;width:100%;
     reload.setAttribute('aria-busy','true');
     if (manual) notify('در حال دریافت دیدگاه‌ها…');
     try {
-      for (const url of sources) {
+      let received = false, changed = false;
+      const now = Date.now();
+      await Promise.all(sources.map(async (source, index) => {
+        const url = new URL(source);
+        // Bypass stale CDN entries on demand and rotate the repository URL per minute.
+        if (manual || index === 0) url.searchParams.set('v', manual ? now : Math.floor(now / 60000));
         const data = await load(url);
-        if (!data) continue;
-        const changed = render(data);
+        if (!data || Date.parse(data.updatedAt) < updated) return;
+        received = true;
+        if (Date.parse(data.updatedAt) === updated) return;
+        current = data;
         updated = Date.parse(data.updatedAt);
-        reload.hidden = false;
-        if (url !== sources[0]) notify(fallbackText);
-        else if (changed) notify('دیدگاه‌ها و امتیازها به‌روز شدند.',true);
-        else if (manual) notify('دیدگاه تازه‌تری در سایت نیست.',true);
-        else notify(defaultText);
-        return;
-      }
-      if (!reload.hidden) notify('دریافت دیدگاه‌ها ممکن نشد. آخرین نسخهٔ ذخیره‌شده را می‌بینید.');
+        changed = render(current) || changed;
+        try { localStorage.setItem(cacheKey, JSON.stringify(current)); } catch {}
+      }));
+      if (!received) notify(fallbackText);
+      else if (changed) notify('دیدگاه‌ها و امتیازها به‌روز شدند.', true);
+      else if (manual) notify('دیدگاه تازه‌تری در سایت نیست.', true);
+      else notify(defaultText);
     } finally {
       busy = false;
       lastCheck = Date.now();

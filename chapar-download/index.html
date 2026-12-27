@@ -295,6 +295,8 @@ h2{font-size:clamp(2rem,3.12vw,2.75rem);line-height:1.5;letter-spacing:-.85px}h2
 .studio-copy p{border-top:1px solid #c1d4ff3b;padding-top:21px;width:fit-content;color:#bdcbe7;font-size:.98rem}.studio-copy strong{color:#f8fbff;font-weight:620}
 .emblem{display:grid;place-items:center}.emblem img{width:33%;height:auto;filter:drop-shadow(0 10px 15px #02021ebd);animation:float 7s ease-in-out infinite}
 #channels{padding:42px 0 0;display:grid;grid-template-columns:1.06fr 1fr 1fr;align-items:center;gap:20px}
+#channels .sponsor{grid-column:2/-1}
+@media(max-width:970px){#channels .sponsor{grid-column:1/-1}}
 .network{border:1px solid var(--line);background:var(--surface);border-radius:21px;gap:15px;padding:18px 22px;font-size:1rem;font-weight:710;line-height:1.68}
 .network span{padding:12px;border-radius:16px;background:#189fea19;color:#26bfff}.network.ei span{background:#fa893f19;color:#ff9859}.network span .icon{width:25px;height:25px}.network .external{margin-right:auto;color:var(--faint);width:19px}.network bdi{display:block;color:var(--muted);font-size:.87rem;font-weight:450;text-align:right}
 footer{border-top:1px solid var(--line);padding:31px 0 calc(31px + env(safe-area-inset-bottom))}.foot{gap:26px;font-size:.9rem;color:var(--muted)}.foot .brand{color:var(--ink);font-size:1.4rem;gap:10px}.foot .appmark{width:38px;height:38px}.credit{border-right:1px solid var(--line);padding-right:26px}.foot-download{margin-right:auto}.credit:hover,.foot-download:hover{color:var(--aqua)}
@@ -467,7 +469,7 @@ html:has(#viewer[open]){overflow:hidden}
         <p>با چاپار، پیامک‌هایت را در یک محیط فارسی و مرتب بخوان، سریع جست‌وجو کن و از بین چهار پوسته، ظاهر دلخواهت را انتخاب کن.</p>
         <div class="actions">
           <a href="./Chapar-10.9.5-release-2.apk" download class="btn primary"><svg viewBox="0 0 24 24" class="icon android" aria-hidden="true"><use href="#android"/></svg>دانلود برای اندروید</a>
-          <a href="https://t.me/chaparsm" target="_blank" rel="noopener" class="btn glass"><svg viewBox="0 0 24 24" class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg>کانال تلگرام</a>
+          <a href="https://t.me/fadak_dev" target="_blank" rel="noopener" class="btn glass" aria-label="کانال تلگرام فدک استدیو"><svg viewBox="0 0 24 24" class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg>کانال تلگرام</a>
         </div>
         <div class="facts"><span><svg viewBox="0 0 24 24" class="icon tag" aria-hidden="true"><use href="#tag"/></svg>نسخه <bdi>۱.۰.۹.۵</bdi></span><span><svg viewBox="0 0 24 24" class="icon box" aria-hidden="true"><use href="#box"/></svg>حدود ۲۰ مگابایت</span><span>APK</span></div>
       </div>
@@ -767,7 +769,7 @@ html:has(#viewer[open]){overflow:hidden}
         </article>
         <article class="review" data-review-item>
           <header><img width="43" height="43" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmMGQ5ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiNjljZTkiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDc1Nzg2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjAyYjUwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ5IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMzkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPgo8cGF0aCBkPSJNMTIgOTdjMy0zMSAxNi01MSAzOC01MXMzNSAyMCAzOCA1MSIgZmlsbD0idXJsKCN2KSIvPgo8cGF0aCBkPSJNMTkgNTJjMC0yOCAxMi00MiAzMS00MnMzMSAxNCAzMSA0MmMwIDIwLTkgMzYtMjIgNDRINDFDMjggODggMTkgNzIgMTkgNTJ6IiBmaWxsPSJ1cmwoI3YpIi8+CjxlbGxpcHNlIGN4PSI1MCIgY3k9IjQ5IiByeD0iMjAiIHJ5PSIyNCIgZmlsbD0iI2Y0YzlhZCIvPgo8cGF0aCBkPSJNMjkgNDNjMi0yMCAxMC0zMCAyMS0zMHMyMCAxMSAyMiAzMGMtOC00LTEzLTExLTE1LTE4LTggOS0xNyAxNC0yOCAxOHoiIGZpbGw9IiMyODM2NWMiLz4KPHBhdGggZD0iTTM4IDQ4YzItMiA1LTIgOC0xbTkgMGMzLTEgNi0xIDggMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzU0MDVkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI0MyIgY3k9IjUyIiByPSIyIiBmaWxsPSIjMzU0MDVkIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSI1MiIgcj0iMiIgZmlsbD0iIzM1NDA1ZCIvPgo8cGF0aCBkPSJNNDQgNjNjNCAzIDggMyAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiMzZiNmEiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE4IDQ4Yy0yLTIwIDEwLTM4IDMyLTM4IDIxIDAgMzMgMTcgMzEgMzgtNy0xMC0xMC0xNy0xMS0yNS0xMCAxMS0yOCAxOC01MiAyNXoiIGZpbGw9IiMyNTMxNTMiLz4KPC9zdmc+" alt=""><h3>دریافت نسخه و اطلاعیه‌ها</h3><small>ارتباط با ما</small></header>
-          <p>از طریق کانال‌های رسمی چاپار می‌توان خبرهای مربوط به برنامه و اطلاعیه‌های نسخه‌های جدید را دنبال کرد.</p>
+          <p>خبرهای چاپار و اطلاعیه‌های انتشار نسخه‌های جدید را می‌توان در کانال‌های رسمی فدک استدیو در ایتا و تلگرام دنبال کرد.</p>
         </article>
       </div>
       <nav class="paging" aria-label="صفحه‌بندی دیدگاه‌ها">
@@ -778,7 +780,7 @@ html:has(#viewer[open]){overflow:hidden}
       </nav>
       <div class="feedback">
         <div><h3>نظر تو دربارهٔ چاپار چیست؟</h3><p>تجربه‌ات را برای ما بنویس یا پیشنهادت را با ما در میان بگذار.</p></div>
-        <a href="https://t.me/chaparsm" class="btn secondary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg>ارسال دیدگاه در تلگرام</a>
+        <a href="https://t.me/fadak_dev" class="btn secondary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg>ارسال دیدگاه در تلگرام</a>
       </div>
     </div>
   </section>
@@ -797,12 +799,16 @@ html:has(#viewer[open]){overflow:hidden}
         </div>
       </div>
       <div id="channels">
-        <div class="channel-heading"><h3>کانال‌های رسمی</h3><p>خبرها و نسخه‌های تازهٔ چاپار را دنبال کن.</p></div>
-        <a class="network tg" href="https://t.me/chaparsm" rel="noopener" target="_blank">
-          <span><svg viewBox="0 0 24 24" class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg></span><div>چاپار در تلگرام<bdi dir="ltr">@chaparsm</bdi></div><svg viewBox="0 0 24 24" class="icon external" aria-hidden="true"><use href="#external"/></svg>
+        <div class="channel-heading"><h3>کانال‌های رسمی فدک استدیو</h3><p>خبرها و نسخه‌های تازهٔ چاپار را دنبال کن.</p></div>
+        <a class="network tg" href="https://t.me/fadak_dev" rel="noopener" target="_blank">
+          <span><svg viewBox="0 0 24 24" class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg></span><div>فدک استدیو در تلگرام<bdi dir="ltr">@fadak_dev</bdi></div><svg viewBox="0 0 24 24" class="icon external" aria-hidden="true"><use href="#external"/></svg>
         </a>
-        <a class="network ei" href="https://eitaa.com/fadakph" rel="noopener" target="_blank">
-          <span><svg viewBox="0 0 24 24" class="icon message" aria-hidden="true"><use href="#message"/></svg></span><div>فدک در ایتا<bdi dir="ltr">@fadakph</bdi></div><svg viewBox="0 0 24 24" class="icon external" aria-hidden="true"><use href="#external"/></svg>
+        <a class="network ei" href="https://eitaa.com/fadak_dev" rel="noopener" target="_blank">
+          <span><svg viewBox="0 0 24 24" class="icon message" aria-hidden="true"><use href="#message"/></svg></span><div>فدک استدیو در ایتا<bdi dir="ltr">@fadak_dev</bdi></div><svg viewBox="0 0 24 24" class="icon external" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <div class="channel-heading"><h3>حامی چاپار</h3></div>
+        <a class="network ei sponsor" href="https://eitaa.com/fadakph" rel="noopener" target="_blank">
+          <span><svg viewBox="0 0 24 24" class="icon message" aria-hidden="true"><use href="#message"/></svg></span><div>چاپ و تبلیغات فدک در ایتا<bdi dir="ltr">@fadakph</bdi></div><svg viewBox="0 0 24 24" class="icon external" aria-hidden="true"><use href="#external"/></svg>
         </a>
       </div>
     </div>
